@@ -108,8 +108,17 @@ receive them), Firebase credentials for Android, and a paid Apple Developer acco
 The `push_subscriptions` table is ready for them. Turning them on also means removing
 `enableRemoteNotifications: false` from `app.json`.
 
+## Working offline
+
+- The profile, prayers, streak, history and reminder settings are saved on the phone,
+  encrypted, and deleted at log out. Journal entries and testimonies are never saved there.
+- A prayer confirmed offline is kept, encrypted, and shown as waiting. It is sent with the
+  same id once connected. **It counts from when the server receives it**, because a time
+  claimed by a phone could be used to fake a streak.
+- Other changes need a connection, and say so.
+
 ## Status
 
-Phases 1 to 6 are built: design foundation, accounts, onboarding, database and access rules,
+Phases 1 to 7 are built: design foundation, accounts, onboarding, database and access rules,
 prayer requests, prayer sessions with the streak engine, reminders with settings, the
-journal, the answered prayers timeline and the activity calendar.
+journal, the answered prayers timeline, the activity calendar, and offline use.

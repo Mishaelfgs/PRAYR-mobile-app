@@ -1,8 +1,15 @@
-jest.mock('@react-native-async-storage/async-storage', () =>
-  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
-);
+// The library's own mock is made of jest.fn, which resetAllMocks would empty between tests.
+jest.mock('@react-native-async-storage/async-storage', () => {
+  const items = new Map<string, string>();
+  return {
+    getItem: async (key: string) => items.get(key) ?? null,
+    setItem: async (key: string, value: string) => void items.set(key, value),
+    removeItem: async (key: string) => void items.delete(key),
+    clear: async () => items.clear(),
+  };
+});
 
-// React Native's own mock here is a jest.fn, which resetAllMocks would empty between tests.
+// The same goes for React Native's.
 jest.mock('react-native/Libraries/AppState/AppState', () => ({
   __esModule: true,
   default: { currentState: 'active', addEventListener: () => ({ remove: () => undefined }) },
@@ -21,3 +28,11 @@ jest.mock('expo-crypto', () => ({
   ...jest.requireActual('expo-crypto'),
   randomUUID: () => jest.requireActual('node:crypto').randomUUID(),
 }));
+
+jest.mock('expo-network', () => ({
+  addNetworkStateListener: () => ({ remove: () => undefined }),
+  getNetworkStateAsync: async () => ({ isConnected: true, isInternetReachable: true }),
+}));
+
+// Encryption needs the phone's keychain, so tests use the plain version.
+jest.mock('@/lib/session-storage', () => jest.requireActual('@/lib/session-storage.web'));

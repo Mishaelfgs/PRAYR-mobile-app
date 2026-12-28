@@ -9,6 +9,7 @@ import { Button } from '@/components/common/button';
 import { Notice } from '@/components/common/notice';
 import { ScriptureCard } from '@/components/dashboard/scripture-card';
 import { Celebration } from '@/components/session/celebration';
+import { KeptOnPhone } from '@/components/session/kept-on-phone';
 import { PrayerTimer } from '@/components/session/prayer-timer';
 import { spacing } from '@/constants/spacing';
 import { useRecordPrayer } from '@/hooks/use-streak';
@@ -28,6 +29,7 @@ export function PrayerSession({ request }: { request: PrayerRequest | null }) {
   const timer = usePrayerTimer();
   const record = useRecordPrayer();
 
+  if (record.data === 'pending') return <KeptOnPhone />;
   if (record.data) return <Celebration {...record.data} />;
 
   const ask = () => {

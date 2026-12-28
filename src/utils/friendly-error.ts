@@ -14,7 +14,8 @@ const messages: Record<string, string> = {
   bad_code_verifier: 'This link was already used, or was requested on another phone. Please request a new one.',
   pkce_code_verifier_not_found: 'This link was already used, or was requested on another phone. Please request a new one.',
   PGRST202: "PRAYR's database needs its latest update before this will work.",
-  PGRST116: "We couldn't find this prayer. It may have been deleted.",
+  PGRST204: "PRAYR's database needs its latest update before this will work.",
+  PGRST116: "We couldn't find this. It may have been deleted.",
   '22023': "That timezone isn't recognised. Please choose another.",
 };
 
@@ -28,12 +29,21 @@ export function isOpenedElsewhere(error: unknown): boolean {
   );
 }
 
+/** True when the server was never reached. Each platform words this differently. */
+export function isConnectionError(error: unknown): boolean {
+  const { name, message } = (error ?? {}) as { name?: string; message?: string };
+  return (
+    name === 'AuthRetryableFetchError' ||
+    /fetch failed|failed to fetch|network request failed|load failed/i.test(message ?? '')
+  );
+}
+
 /** Turns a service error into something calm and useful, without exposing internals. */
 export function friendlyError(error: unknown): string {
-  const { code, name, message } = (error ?? {}) as { code?: string; name?: string; message?: string };
+  const { code, name } = (error ?? {}) as { code?: string; name?: string };
   if (code && messages[code]) return messages[code];
   if (name === 'AuthPKCECodeVerifierMissingError') return messages.pkce_code_verifier_not_found;
-  if (name === 'AuthRetryableFetchError' || /network request failed|failed to fetch/i.test(message ?? '')) {
+  if (isConnectionError(error)) {
     return "We couldn't reach PRAYR. Check your connection and try again.";
   }
   return 'Something went wrong. Please try again.';

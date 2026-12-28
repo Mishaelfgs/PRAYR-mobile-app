@@ -62,7 +62,7 @@ describe('praying', () => {
 
   it('never says a prayer was recorded when it was not, and retries as the same prayer', async () => {
     sessions.recordPrayer
-      .mockRejectedValueOnce(new TypeError('Network request failed'))
+      .mockRejectedValueOnce({ code: '57014', message: 'canceling statement due to statement timeout' })
       .mockResolvedValueOnce({ counted: true, streak: activeStreak(5, 0) });
     await renderRouter('./src/app', { initialUrl: '/pray?requestId=exams' });
     await press("I'm finished");

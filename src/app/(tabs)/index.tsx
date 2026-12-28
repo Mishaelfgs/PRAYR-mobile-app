@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/common/app-text';
 import { Screen } from '@/components/common/screen';
+import { ConnectionNotice } from '@/components/dashboard/connection-notice';
 import { QuickActions } from '@/components/dashboard/quick-actions';
 import { ScriptureCard } from '@/components/dashboard/scripture-card';
 import { TodaysPrayer } from '@/components/dashboard/todays-prayer';
@@ -22,6 +23,7 @@ export default function HomeScreen() {
 
   return (
     <Screen title={greetingFor(now, profile?.full_name)} subtitle="Consistency in prayer, one moment at a time.">
+      <ConnectionNotice />
       <StreakCard />
       <Section title="Today's Prayer">
         <TodaysPrayer />

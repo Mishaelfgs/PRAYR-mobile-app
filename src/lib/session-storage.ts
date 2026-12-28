@@ -3,9 +3,9 @@ import { AESEncryptionKey, AESSealedData, aesDecryptAsync, aesEncryptAsync } fro
 import * as SecureStore from 'expo-secure-store';
 
 /**
- * Keeps the signed-in session encrypted on the device. A session can exceed what
- * the keychain accepts, so only the AES key goes there and the ciphertext goes
- * in AsyncStorage.
+ * Keeps the signed-in session, and anything private saved for offline use, encrypted on
+ * the device. These can exceed what the keychain accepts, so only the AES key goes there
+ * and the ciphertext goes in AsyncStorage.
  */
 const KEY_NAME = 'prayr.session-key';
 
@@ -39,7 +39,7 @@ export const sessionStorage = {
       const bytes = await aesDecryptAsync(AESSealedData.fromCombined(sealed), key);
       return new TextDecoder().decode(bytes);
     } catch {
-      // Unreadable, for example after a restore onto a new phone. Ask for a fresh sign-in.
+      // Unreadable, for example after a restore onto a new phone. Start fresh.
       await AsyncStorage.removeItem(name);
       return null;
     }

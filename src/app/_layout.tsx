@@ -2,23 +2,25 @@ import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
 import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
 import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { Fraunces_500Medium } from '@expo-google-fonts/fraunces/500Medium';
-import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { AppState, Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/common/button';
 import { MessageScreen } from '@/components/common/message-screen';
 import { NotificationSync } from '@/components/reminders/notification-sync';
+import { PendingPrayerSync } from '@/components/session/pending-prayer-sync';
 import { fonts } from '@/constants/typography';
 import { PreferencesProvider } from '@/hooks/use-preferences';
 import { useProfile } from '@/hooks/use-profile';
 import { SessionProvider, useSession } from '@/hooks/use-session';
 import { useTheme } from '@/hooks/use-theme';
+import { watchConnection } from '@/lib/connection';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { signOut } from '@/services/auth.service';
 import { friendlyError } from '@/utils/friendly-error';
@@ -27,14 +29,19 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ DMSans_400Regular, DMSans_500Medium, DMSans_700Bold, Fraunces_500Medium });
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000 } } }));
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          // "always": without a connection, fail with an explanation rather than wait in silence.
+          // Kept for a day, so what is saved for offline use does not empty out while the app is open.
+          queries: { staleTime: 30_000, gcTime: 24 * 60 * 60 * 1000, networkMode: 'always', refetchOnReconnect: true },
+          mutations: { networkMode: 'always' },
+        },
+      }),
+  );
 
-  // Refreshes what is on screen when the app comes back to the front. Browsers do this already.
-  useEffect(() => {
-    if (Platform.OS === 'web') return;
-    const subscription = AppState.addEventListener('change', (state) => focusManager.setFocused(state === 'active'));
-    return () => subscription.remove();
-  }, []);
+  useEffect(watchConnection, []);
 
   // If a font fails, carry on with the system font rather than a stuck splash screen.
   if (!loaded && !error) return null;
@@ -82,7 +89,12 @@ function Root() {
           message="Copy .env.example to .env.local, add your project URL and publishable key, then restart the dev server."
         />
       )}
-      {profile.data?.onboarding_completed ? <NotificationSync /> : null}
+      {profile.data?.onboarding_completed ? (
+        <>
+          <NotificationSync />
+          <PendingPrayerSync />
+        </>
+      ) : null}
       {session && !profile.data && profile.error ? (
         <View style={StyleSheet.absoluteFill}>
           <MessageScreen title="We couldn't open your account" message={friendlyError(profile.error)}>
