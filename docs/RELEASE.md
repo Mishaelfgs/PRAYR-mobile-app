@@ -21,6 +21,19 @@ This makes an installable file for your own phone. No Google account is needed.
 4. Run `npx eas-cli build --platform android --profile preview`. It asks for an application
    id such as `com.yourname.prayr`. **This can never change once the app is in a store.**
 
+## A test build for an iPhone
+
+This works from Windows, because Expo builds it on its own computers. It needs the paid Apple
+Developer Program, even for your own phone.
+
+1. Join at <https://developer.apple.com/programs/> and wait for Apple to approve it.
+2. Do steps 1 to 3 of the Android test build above, if you have not already.
+3. Run `npx eas-cli device:create` and open the link it gives on the iPhone, to register it.
+4. Run `npx eas-cli build --platform ios --profile preview`. Sign in to Apple when it asks, and
+   choose the app id (**permanent once in a store**).
+5. Open the finished build's link on the iPhone and install it. If iOS asks, turn on Developer
+   Mode in Settings, Privacy & Security.
+
 ## Before the stores
 
 - [ ] Apply every file in `supabase/migrations` to the live project.
