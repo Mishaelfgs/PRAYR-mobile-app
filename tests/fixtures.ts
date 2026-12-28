@@ -24,8 +24,8 @@ export const activeStreak = (current: number, hoursAgo: number, changes: Partial
     longest: current,
     total_periods: current,
     last_completed_at: inHours(-hoursAgo),
-    expires_at: inHours(24 - hoursAgo),
-    next_counts_at: inHours(12 - hoursAgo),
+    expires_at: inHours(28 - hoursAgo),
+    next_counts_at: inHours(18 - hoursAgo),
     is_active: true,
     ...changes,
   });

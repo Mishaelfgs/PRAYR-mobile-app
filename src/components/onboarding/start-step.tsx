@@ -15,7 +15,7 @@ import { friendlyError } from '@/utils/friendly-error';
 
 const points = [
   { icon: Flame, title: 'One prayer begins it', text: 'Your first completed prayer starts a streak of 1.' },
-  { icon: Clock, title: 'You have 24 hours', text: 'Come back to pray before the time runs out to keep it going. It grows about once a day, however often you pray.' },
+  { icon: Clock, title: 'You have 28 hours', text: 'Come back to pray before the time runs out to keep it going. It grows about once a day, however often you pray.' },
   { icon: Sunrise, title: 'You can always begin again', text: "If a streak ends, your journey hasn't. Your prayers are still here." },
 ];
 

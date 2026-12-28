@@ -4,12 +4,10 @@
 
 Nothing critical stopped the work, so nothing is blocked on these. When you have a moment:
 
-1. **How far apart must two prayers be for the streak to grow?** I used **12 hours**. The other
-   sensible choice is 18, which is closer to "once a day".
-2. **Should there be a grace period?** Someone who prays at 7:00 one day and 7:05 the next loses
-   their streak, because your rule says exactly 24 hours. A few spare hours would be kinder. I
-   kept your rule as written.
-3. **What should the app's permanent id be?** Something like `com.yourname.prayr`. It is only
+Answered on 28 December: prayers must be **18 hours** apart to grow the streak, and a streak lasts
+**28 hours**. Where the notes below say 12 and 24, these replace them.
+
+1. **What should the app's permanent id be?** Something like `com.yourname.prayr`. It is only
    needed for the first installable build, and can never change once PRAYR is in a store.
 
 ## Start here (one coffee)

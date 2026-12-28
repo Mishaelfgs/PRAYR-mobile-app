@@ -20,25 +20,26 @@ const streakAt = async (hours) =>
 const sessions = async () =>
   (await db.query('select * from prayer_sessions where user_id = $1 order by completed_at', [user])).rows;
 
+// The brief says 24 hours. The owner has since chosen 28, with 18 hours between counted prayers.
 describe('the ten streak tests from the brief', () => {
   it('1: the first prayer starts a streak of 1', async () => {
     assert.equal((await streakAt(0)).current, 0);
     const { counted, streak } = await pray(0);
     assert.ok(counted);
     assert.deepEqual([streak.current, streak.longest, streak.total_periods, streak.is_active], [1, 1, 1, true]);
-    assert.equal(Date.parse(streak.expires_at), start + 24 * HOUR);
+    assert.equal(Date.parse(streak.expires_at), start + 28 * HOUR);
   });
 
-  it('2: a second prayer after 23 hours makes 2, and restarts the 24 hours', async () => {
+  it('2: a second prayer after 23 hours makes 2, and restarts the 28 hours', async () => {
     await pray(0);
     const { streak } = await pray(23);
     assert.equal(streak.current, 2);
-    assert.equal(Date.parse(streak.expires_at), start + 47 * HOUR);
+    assert.equal(Date.parse(streak.expires_at), start + 51 * HOUR);
   });
 
-  it('3: a second prayer after 25 hours begins again at 1', async () => {
+  it('3: a second prayer after 29 hours begins again at 1', async () => {
     await pray(0);
-    assert.equal((await pray(25)).streak.current, 1);
+    assert.equal((await pray(29)).streak.current, 1);
   });
 
   it('4: three prayers close together count once, and all are recorded', async () => {
@@ -46,15 +47,15 @@ describe('the ten streak tests from the brief', () => {
     assert.equal((await pray(1)).counted, false);
     const { counted, streak } = await pray(6);
     assert.deepEqual([counted, streak.current, streak.total_periods], [false, 1, 1]);
-    assert.equal(Date.parse(streak.expires_at), start + 24 * HOUR);
+    assert.equal(Date.parse(streak.expires_at), start + 28 * HOUR);
     assert.deepEqual((await sessions()).map((s) => s.streak_count), [1, null, null]);
   });
 
-  it('5 and 9: with no prayer after 24 hours the streak reads 0, whenever it is opened', async () => {
+  it('5 and 9: with no prayer after 28 hours the streak reads 0, whenever it is opened', async () => {
     await pray(0);
     await pray(20);
-    assert.equal((await streakAt(43.9)).current, 2);
-    const later = await streakAt(44);
+    assert.equal((await streakAt(47.9)).current, 2);
+    const later = await streakAt(48);
     assert.deepEqual([later.current, later.is_active, later.longest], [0, false, 2]);
   });
 
@@ -91,16 +92,19 @@ describe('the ten streak tests from the brief', () => {
   });
 });
 
-it('counts again from exactly 12 hours', async () => {
+it('counts again from exactly 18 hours, and until just before 28', async () => {
   await pray(0);
-  assert.equal((await pray(11.99)).counted, false);
-  assert.equal((await pray(12)).streak.current, 2);
+  assert.equal((await pray(17.99)).counted, false);
+  assert.equal((await pray(18)).streak.current, 2);
+  assert.equal((await pray(45.99)).streak.current, 3);
+  assert.equal((await pray(73.99)).streak.current, 1);
 });
 
 it('follows the example in the brief', async () => {
   await pray(0); // Monday 7:00
   assert.equal((await pray(23.5)).streak.current, 2); // Tuesday 6:30
-  assert.equal((await pray(49)).streak.current, 1); // Wednesday 8:00
+  assert.equal((await pray(49)).streak.current, 3); // Wednesday 8:00, kept by the spare hours
+  assert.equal((await pray(78)).streak.current, 1); // Thursday 13:00
 });
 
 describe('what the app may do', () => {

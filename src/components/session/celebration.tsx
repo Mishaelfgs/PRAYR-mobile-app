@@ -53,7 +53,7 @@ export function Celebration({ counted, streak }: CelebrationProps) {
         <AppText color="onHeroMuted" center>
           {counted
             ? "You're building consistency."
-            : `It's saved in your history. Your streak can grow again from ${formatTimeOfDay(streak.next_counts_at!)}.`}
+            : `It's saved in your history. To grow your streak, pray again between ${formatTimeOfDay(streak.next_counts_at!)} and ${formatTimeOfDay(streak.expires_at!)}.`}
         </AppText>
       </View>
       <Button label="Done" variant="gold" onPress={() => router.dismissTo('/')} />

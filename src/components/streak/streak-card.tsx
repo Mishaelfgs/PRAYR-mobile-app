@@ -61,7 +61,7 @@ export function StreakCard() {
               <AppText variant="caption" color="onHeroMuted">
                 {state.canGrow
                   ? 'Pray before then to keep it growing.'
-                  : `You've prayed. It can grow again from ${formatTimeOfDay(streak.next_counts_at!)}.`}
+                  : `You've prayed. Pray again from ${formatTimeOfDay(streak.next_counts_at!)} to keep it growing.`}
               </AppText>
             </>
           ) : null}

@@ -81,12 +81,13 @@ Google sign-in is optional: enable the provider in Supabase, then set
 
 ## The streak engine
 
-`supabase/migrations/20261228000400_prayer_sessions.sql` holds all of it. The app sends "I
+`supabase/migrations/20261228000400_prayer_sessions.sql` holds all of it, and
+`20261228000700_streak_rules.sql` the current hours. The app sends "I
 prayed" with an id made once per prayer; the server decides the time and the streak.
 
-- A streak lasts 24 hours from the last prayer that counted.
-- A prayer counts when none has counted in the past **12 hours**. Others are recorded in
-  history without changing the streak. To change the gap or the 24 hours, add a migration
+- A streak lasts **28 hours** from the last prayer that counted: a day, and some spare time.
+- A prayer counts when none has counted in the past **18 hours**. Others are recorded in
+  history without changing the streak. To change the gap or the 28 hours, add a migration
   that replaces `streak_minimum_gap()` or `streak_window()`.
 - An expired streak reads as zero straight away. Nothing has to run to reset it.
 - The countdown on the phone is only a display, corrected to the server's clock.

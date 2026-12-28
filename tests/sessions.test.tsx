@@ -57,7 +57,7 @@ describe('praying', () => {
     expect(await screen.findByText('Your journey has begun.')).toBeTruthy();
     expect(sessions.recordPrayer.mock.calls[0][0]).toMatchObject({ requestId: 'exams', seconds: null });
     await press('Done');
-    expect(await screen.findByText(/^23h 59m \d+s$/)).toBeTruthy();
+    expect(await screen.findByText(/^27h 59m \d+s$/)).toBeTruthy();
   });
 
   it('never says a prayer was recorded when it was not, and retries as the same prayer', async () => {
@@ -83,7 +83,7 @@ describe('praying', () => {
     expect(await screen.findByText('Be still, and pray.')).toBeTruthy();
     await press("I'm finished");
     await press('Yes, I Have Prayed');
-    expect(await screen.findByText(/^It's saved in your history. Your streak can grow again from/)).toBeTruthy();
+    expect(await screen.findByText(/^It's saved in your history. To grow your streak, pray again between .+ and .+\.$/)).toBeTruthy();
     expect(sessions.recordPrayer.mock.calls[0][0].requestId).toBeNull();
   });
 });

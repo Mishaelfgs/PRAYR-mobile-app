@@ -31,7 +31,7 @@ const iso = (at: number) => new Date(at).toISOString();
 const keptAt = (at: number, clockOffset = 0) =>
   makeStreak({
     current: 3, is_active: true, clockOffset,
-    last_completed_at: iso(at + clockOffset), next_counts_at: iso(at + clockOffset + 12 * HOUR), expires_at: iso(at + clockOffset + 24 * HOUR),
+    last_completed_at: iso(at + clockOffset), next_counts_at: iso(at + clockOffset + 18 * HOUR), expires_at: iso(at + clockOffset + 28 * HOUR),
   });
 
 describe('planning', () => {
@@ -68,23 +68,23 @@ describe('planning', () => {
 
   it('alerts two hours before the server says the streak ends', () => {
     expect(alertFor(keptAt(local(2, 18)), local(2, 19))).toMatchObject({
-      body: 'Your prayer streak expires in 2 hours. Take a moment to pray.', trigger: { kind: 'date', at: local(3, 16) },
+      body: 'Your prayer streak expires in 2 hours. Take a moment to pray.', trigger: { kind: 'date', at: local(3, 20) },
     });
   });
 
   it('corrects for a phone whose clock is wrong', () => {
-    expect(alertFor(keptAt(local(2, 18), 3 * HOUR), local(2, 19)).trigger).toEqual({ kind: 'date', at: local(3, 16) });
+    expect(alertFor(keptAt(local(2, 18), 3 * HOUR), local(2, 19)).trigger).toEqual({ kind: 'date', at: local(3, 20) });
   });
 
   it('moves a night-time alert to the evening before, once a prayer would count', () => {
-    expect(alertFor(keptAt(local(2, 3)), local(2, 4)).trigger).toEqual({ kind: 'date', at: local(2, 21) }); // ends 3 am
-    expect(alertFor(keptAt(local(2, 8, 30)), local(2, 9)).trigger).toEqual({ kind: 'date', at: local(2, 21) }); // ends 8:30 am
+    expect(alertFor(keptAt(local(2, 3)), local(2, 4)).trigger).toEqual({ kind: 'date', at: local(2, 21) }); // ends 7 am
+    expect(alertFor(keptAt(local(2, 4)), local(2, 5)).trigger).toEqual({ kind: 'date', at: local(2, 22) }); // ends 8 am
     expect(alertFor(keptAt(local(2, 0, 30)), local(2, 1)).body).toMatch(/^Your streak is waiting\. It expires at /);
   });
 
   it('sends no alert for an ended streak, a time already past, or when switched off', () => {
     expect(alertFor(makeStreak({ last_completed_at: iso(0) }), local(2, 19))).toBeUndefined();
-    expect(alertFor(keptAt(local(2, 18)), local(3, 17))).toBeUndefined();
+    expect(alertFor(keptAt(local(2, 18)), local(3, 21))).toBeUndefined();
     expect(alertFor(keptAt(local(2, 18)), local(2, 19), { streak_alerts: false })).toBeUndefined();
   });
 });
