@@ -1,0 +1,44 @@
+import { z } from 'zod';
+
+import { fromDay, toDay } from '@/utils/dates';
+
+const email = z.string().trim().pipe(z.email('Enter a valid email address.'));
+const newPassword = z.string().min(8, 'Use at least 8 characters.').max(72, 'Use 72 characters or fewer.');
+
+export const loginSchema = z.object({ email, password: z.string().min(1, 'Enter your password.') });
+
+export const signupSchema = z.object({
+  fullName: z.string().trim().min(1, 'Tell us what to call you.').max(80, 'Use 80 characters or fewer.'),
+  email,
+  password: newPassword,
+});
+
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({ password: newPassword, confirmation: z.string() })
+  .refine((value) => value.password === value.confirmation, {
+    path: ['confirmation'],
+    message: "These passwords don't match.",
+  });
+
+export const prayerRequestSchema = z.object({
+  title: z.string().trim().min(1, 'Give your prayer a short title.').max(120, 'Use 120 characters or fewer.'),
+  description: z.string().trim().max(2000, 'Use 2,000 characters or fewer.'),
+  category: z.string().trim().min(1, 'Name the category.').max(40, 'Use 40 characters or fewer.'),
+  priority: z.enum(['low', 'normal', 'high']),
+  scripture: z.string().trim().max(80, 'Use 80 characters or fewer.'),
+});
+export type PrayerRequestForm = z.infer<typeof prayerRequestSchema>;
+
+export const testimonySchema = z.object({
+  title: z.string().trim().max(120, 'Use 120 characters or fewer.'),
+  testimony: z.string().trim().max(5000, 'Use 5,000 characters or fewer.'),
+  answeredOn: z
+    .string()
+    .trim()
+    .refine((day) => fromDay(day) !== null, 'Enter a date like 2026-01-31.')
+    // Days in this form sort as text.
+    .refine((day) => day <= toDay(new Date()), 'Choose today or an earlier day.'),
+});
+export type TestimonyForm = z.infer<typeof testimonySchema>;

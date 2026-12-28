@@ -1,0 +1,39 @@
+const messages: Record<string, string> = {
+  invalid_credentials: "That email and password don't match. Please try again.",
+  email_not_confirmed: 'Please confirm your email first. The link is in your inbox.',
+  user_already_exists: 'An account with this email already exists. Try logging in.',
+  email_exists: 'An account with this email already exists. Try logging in.',
+  weak_password: 'Please choose a stronger password.',
+  same_password: 'Please choose a password you have not used here before.',
+  over_email_send_rate_limit: 'Too many emails were requested. Please wait a few minutes and try again.',
+  over_request_rate_limit: 'Too many attempts. Please wait a few minutes and try again.',
+  signup_disabled: 'New accounts are not open right now.',
+  otp_expired: 'This link has expired. Please request a new one.',
+  flow_state_expired: 'This link has expired. Please request a new one.',
+  flow_state_not_found: 'This link has already been used or has expired. Please request a new one.',
+  bad_code_verifier: 'This link was already used, or was requested on another phone. Please request a new one.',
+  pkce_code_verifier_not_found: 'This link was already used, or was requested on another phone. Please request a new one.',
+  PGRST116: "We couldn't find this prayer. It may have been deleted.",
+  '22023': "That timezone isn't recognised. Please choose another.",
+};
+
+/** True when a genuine link was opened somewhere other than where it was requested. */
+export function isOpenedElsewhere(error: unknown): boolean {
+  const { code, name } = (error ?? {}) as { code?: string; name?: string };
+  return (
+    name === 'AuthPKCECodeVerifierMissingError' ||
+    code === 'pkce_code_verifier_not_found' ||
+    code === 'bad_code_verifier'
+  );
+}
+
+/** Turns a service error into something calm and useful, without exposing internals. */
+export function friendlyError(error: unknown): string {
+  const { code, name, message } = (error ?? {}) as { code?: string; name?: string; message?: string };
+  if (code && messages[code]) return messages[code];
+  if (name === 'AuthPKCECodeVerifierMissingError') return messages.pkce_code_verifier_not_found;
+  if (name === 'AuthRetryableFetchError' || /network request failed|failed to fetch/i.test(message ?? '')) {
+    return "We couldn't reach PRAYR. Check your connection and try again.";
+  }
+  return 'Something went wrong. Please try again.';
+}

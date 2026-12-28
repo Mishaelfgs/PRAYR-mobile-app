@@ -1,0 +1,94 @@
+/**
+ * Mirrors supabase/migrations. Once a project is linked, regenerate with:
+ * npx supabase gen types typescript --linked
+ */
+type Table<Row, Insert, Update> = { Row: Row; Insert: Insert; Update: Update; Relationships: [] };
+
+export type PrayerTime = 'early_morning' | 'morning' | 'afternoon' | 'evening' | 'night' | 'multiple';
+export type ReminderFrequency = 'daily' | 'weekdays' | 'weekends';
+
+export type Profile = {
+  id: string;
+  full_name: string;
+  email: string | null;
+  avatar_url: string | null;
+  timezone: string;
+  prayer_times: PrayerTime[];
+  onboarding_step: number;
+  onboarding_completed: boolean;
+  created_at: string;
+  updated_at: string;
+};
+export type ProfileUpdate = Partial<
+  Pick<Profile, 'full_name' | 'avatar_url' | 'timezone' | 'prayer_times' | 'onboarding_step' | 'onboarding_completed'>
+>;
+
+export type PrayerPriority = 'low' | 'normal' | 'high';
+export type PrayerStatus = 'active' | 'answered' | 'archived';
+
+export type PrayerRequest = {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  category: string;
+  priority: PrayerPriority;
+  status: PrayerStatus;
+  scripture_reference: string | null;
+  last_prayed_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+export type PrayerRequestInsert = Pick<PrayerRequest, 'title'> &
+  Partial<Pick<PrayerRequest, 'id' | 'description' | 'category' | 'priority' | 'status' | 'scripture_reference'>>;
+
+export type PrayerRequestUpdate = Partial<Omit<PrayerRequestInsert, 'id'>>;
+
+export type AnsweredPrayer = {
+  id: string;
+  user_id: string;
+  prayer_request_id: string | null;
+  title: string;
+  testimony: string;
+  answered_at: string;
+  created_at: string;
+};
+export type Testimony = Pick<AnsweredPrayer, 'title' | 'testimony' | 'answered_at'>;
+
+export type NotificationPreferences = {
+  id: string;
+  user_id: string;
+  enabled: boolean;
+  reminder_times: string[];
+  frequency: ReminderFrequency;
+  streak_alerts: boolean;
+  prayer_request_reminders: boolean;
+  timezone: string;
+  updated_at: string;
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: Table<Profile, never, ProfileUpdate>;
+      prayer_requests: Table<PrayerRequest, PrayerRequestInsert, PrayerRequestUpdate>;
+      answered_prayers: Table<AnsweredPrayer, Testimony & { prayer_request_id: string }, Partial<Testimony>>;
+      notification_preferences: Table<
+        NotificationPreferences,
+        never,
+        Partial<Omit<NotificationPreferences, 'id' | 'user_id' | 'updated_at'>>
+      >;
+    };
+    Views: Record<never, never>;
+    Functions: {
+      save_reminders: {
+        Args: { p_enabled: boolean; p_times: string[]; p_frequency: ReminderFrequency; p_timezone: string };
+        Returns: undefined;
+      };
+      list_timezones: { Args: Record<never, never>; Returns: string[] };
+      delete_account: { Args: Record<never, never>; Returns: undefined };
+    };
+    Enums: Record<never, never>;
+    CompositeTypes: Record<never, never>;
+  };
+};
