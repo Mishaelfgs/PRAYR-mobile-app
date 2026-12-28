@@ -9,7 +9,8 @@ npm install
 npm start
 ```
 
-Scan the QR code with Expo Go (it must support Expo SDK 58). `npm run web` is a
+On Android, scan the QR code with Expo Go (it must support Expo SDK 58). On an iPhone, Expo Go
+needs a paid Apple Developer account. `npm run web` is a
 quick layout preview for development only; web is not a release target.
 
 | Check | Command |

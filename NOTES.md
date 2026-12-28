@@ -52,7 +52,8 @@ No unfinished code was left on a branch. The unfinished parts below were never s
 ## Not done, or not checked
 
 - **Never run on a real phone.** Reminders, vibration and encrypted storage can only be proved
-  there. This is the biggest unknown.
+  there. This is the biggest unknown. Trying it is free on Android (Expo Go); on an iPhone it needs a
+  paid Apple Developer account.
 - **Your live database was not touched**, so the new features have not run against it.
 - **Push notifications from a server** need an Expo account, Firebase and a paid Apple account.
   The reminders above do not need them.
