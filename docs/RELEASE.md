@@ -42,7 +42,7 @@ Developer Program, even for your own phone.
 - [ ] Set up your own email sender (Authentication, Emails, SMTP). Supabase's built-in one is
       only meant for testing and sends very few emails an hour.
 - [ ] Publish a privacy policy on a web page. Both stores require its address. It should
-      cover what is stored (name, email, prayers, journal, prayer times), where (Supabase),
+      cover what is stored (name, email, photo, prayers, journal, prayer times), where (Supabase),
       that it is not end-to-end encrypted, and how to delete it.
 - [ ] Publish a web page where someone can ask for their account to be deleted. Google Play
       requires this as well as the button in the app.

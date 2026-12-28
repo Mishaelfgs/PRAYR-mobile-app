@@ -9,6 +9,7 @@ import { Chip } from '@/components/common/chip';
 import { FormField } from '@/components/common/form-field';
 import { FormScreen } from '@/components/common/form-screen';
 import { Notice } from '@/components/common/notice';
+import { PhotoEditor } from '@/components/profile/photo-editor';
 import { prayerTimes } from '@/constants/prayer-options';
 import { spacing } from '@/constants/spacing';
 import { useGoBack } from '@/hooks/use-go-back';
@@ -44,6 +45,7 @@ function EditProfile({ profile }: { profile: Profile }) {
           <Button label="Save changes" onPress={save} loading={update.isPending} />
         </>
       }>
+      <PhotoEditor profile={profile} />
       <FormField control={control} name="fullName" label="Name" autoComplete="name" textContentType="name" />
       <View style={styles.group}>
         <AppText variant="label">When you like to pray</AppText>

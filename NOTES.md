@@ -55,7 +55,8 @@ No unfinished code was left on a branch. The unfinished parts below were never s
 - **Your live database was not touched**, so the new features have not run against it.
 - **Push notifications from a server** need an Expo account, Firebase and a paid Apple account.
   The reminders above do not need them.
-- **Store builds** need your accounts. Profile pictures and AI features are not built.
+- **Store builds** need your accounts. AI features are not built. Profile
+  pictures were added later on 28 December.
 - Two prayers sent at the very same instant were only tested as repeats of one prayer.
 
 ## Decisions I made, and why

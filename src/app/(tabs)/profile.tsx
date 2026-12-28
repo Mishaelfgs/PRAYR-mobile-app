@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 
 import { AccountActions } from '@/components/auth/account-actions';
 import { AppText } from '@/components/common/app-text';
+import { Avatar } from '@/components/common/avatar';
 import { Button } from '@/components/common/button';
 import { Card } from '@/components/common/card';
 import { Screen } from '@/components/common/screen';
@@ -23,7 +24,10 @@ export default function ProfileScreen() {
   const { preferences, updatePreferences } = usePreferences();
   const { data: profile } = useProfile();
   return (
-    <Screen title={profile?.full_name || 'Profile'} subtitle={profile?.email ?? undefined}>
+    <Screen
+      header={profile ? <Avatar profile={profile} /> : null}
+      title={profile?.full_name || 'Profile'}
+      subtitle={profile?.email ?? undefined}>
       <Card style={styles.card}>
         <AppText variant="heading">Settings</AppText>
         <Button label="Edit profile" variant="secondary" onPress={() => router.navigate('/settings/profile')} />
@@ -42,7 +46,7 @@ export default function ProfileScreen() {
       <Card style={styles.card}>
         <AppText variant="heading">Privacy</AppText>
         <AppText color="textMuted">
-          Your prayers and journal are stored in PRAYR&apos;s database, and access rules let only your account read them. They
+          Your prayers, journal and photo are stored in PRAYR&apos;s database, and access rules let only your account read them. They
           travel over an encrypted connection. They are not end-to-end encrypted, so whoever operates the
           database could technically reach them. We never share them or send them to AI services.
         </AppText>

@@ -2,6 +2,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
 import { supabase } from '@/lib/supabase';
+import { deletePhotoFile } from '@/services/profile.service';
 
 export async function signIn(email: string, password: string) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -83,7 +84,9 @@ export async function signOut() {
   if (error) throw error;
 }
 
-export async function deleteAccount() {
+/** The photo goes first: deleting the account removes everything else, but not stored files. */
+export async function deleteAccount(userId: string) {
+  await deletePhotoFile(userId);
   const { error } = await supabase.rpc('delete_account');
   if (error) throw error;
   await signOut();

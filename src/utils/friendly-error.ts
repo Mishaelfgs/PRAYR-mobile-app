@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   PGRST202: "PRAYR's database needs its latest update before this will work.",
   PGRST204: "PRAYR's database needs its latest update before this will work.",
   PGRST116: "We couldn't find this. It may have been deleted.",
+  photo_unreadable: "That photo couldn't be opened. Please try another one.",
   '22023': "That timezone isn't recognised. Please choose another.",
 };
 
@@ -40,8 +41,9 @@ export function isConnectionError(error: unknown): boolean {
 
 /** Turns a service error into something calm and useful, without exposing internals. */
 export function friendlyError(error: unknown): string {
-  const { code, name } = (error ?? {}) as { code?: string; name?: string };
+  const { code, name, message } = (error ?? {}) as { code?: string; name?: string; message?: string };
   if (code && messages[code]) return messages[code];
+  if (message === 'Bucket not found') return messages.PGRST202;
   if (name === 'AuthPKCECodeVerifierMissingError') return messages.pkce_code_verifier_not_found;
   if (isConnectionError(error)) {
     return "We couldn't reach PRAYR. Check your connection and try again.";

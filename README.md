@@ -110,6 +110,14 @@ receive them), Firebase credentials for Android, and a paid Apple Developer acco
 The `push_subscriptions` table is ready for them. Turning them on also means removing
 `enableRemoteNotifications: false` from `app.json`.
 
+## Profile photos
+
+One photo per person, in a private Supabase Storage bucket at `<user id>/avatar.jpg`. The bucket,
+its limits (1 MB, JPEG) and its access rules are in `20261228000800_profile_photos.sql`. The app
+crops and redraws the photo to 512 by 512 first, which drops hidden details such as location.
+Deleting an account from the app removes the photo first, because the database cannot remove
+stored files. **If you delete a user from the Supabase dashboard, delete their photo too.**
+
 ## Working offline
 
 - The profile, prayers, streak, history and reminder settings are saved on the phone,
@@ -126,6 +134,6 @@ See [docs/RELEASE.md](docs/RELEASE.md) for test builds and what the app stores r
 ## Status
 
 All eight phases of the plan are built except two parts that need the owner's accounts:
-push notifications from a server, and the store builds themselves. Profile pictures and any
-AI features are not built. PRAYR has been tested automatically and in a browser, but not yet
+push notifications from a server, and the store builds themselves. AI
+features are not built. PRAYR has been tested automatically and in a browser, but not yet
 on a real phone.
