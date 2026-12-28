@@ -41,11 +41,16 @@ Developer Program, even for your own phone.
       Without it, email links cannot open the installed app.
 - [ ] Set up your own email sender (Authentication, Emails, SMTP). Supabase's built-in one is
       only meant for testing and sends very few emails an hour.
-- [ ] Publish a privacy policy on a web page. Both stores require its address. It should
-      cover what is stored (name, email, photo, prayers, journal, prayer times), where (Supabase),
-      that it is not end-to-end encrypted, and how to delete it.
-- [ ] Publish a web page where someone can ask for their account to be deleted. Google Play
-      requires this as well as the button in the app.
+- [ ] Finish and publish `docs/privacy.html` and `docs/delete-account.html`. Both stores ask for a
+      privacy policy, and Google Play also asks for the deletion page. Fill in the highlighted
+      parts, delete the draft box, and make sure every promise is one you will keep. They are
+      drafts, not legal advice.
+- [ ] Then link the policy from the sign-up and Profile screens, and ask for consent to store
+      religious content at sign-up. The policy says PRAYR has that consent.
+- [ ] When someone asks by email to be deleted, check that they own the address, delete their
+      photo (Storage, `avatars`), then the user (Authentication, Users).
+- [ ] Update the policy whenever PRAYR stores something new or uses another company, such as an
+      email sender, Google sign-in or push notifications.
 - [ ] If Google sign-in is switched on, add Sign in with Apple before submitting to Apple,
       which asks apps offering one to offer an equivalent.
 - [ ] Answer Apple's encryption question. PRAYR encrypts saved data on the phone and uses
