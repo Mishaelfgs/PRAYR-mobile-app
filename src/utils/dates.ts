@@ -26,3 +26,23 @@ export function formatTimeOfDay(iso: string): string {
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
 }
+
+/** A "YYYY-MM-DD" day as a short date, such as "28 Dec 2026". */
+export function formatDay(day: string): string {
+  const date = fromDay(day);
+  return date ? formatDate(date.toISOString()) : day;
+}
+
+/** Such as "December 2026". */
+export function formatMonth(date: Date): string {
+  return new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(date);
+}
+
+/** Local noon on the first day of the month, moved by a number of months. */
+export function monthStart(date: Date, move = 0): Date {
+  return new Date(date.getFullYear(), date.getMonth() + move, 1, 12);
+}
+
+export function monthEnd(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0, 12);
+}

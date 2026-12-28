@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { PrayerSession, Streak } from '@/types/database';
+import type { ActivityDay, PrayerSession, Streak } from '@/types/database';
 
 /** clockOffset corrects this device's clock, so the countdown follows the server's. */
 export type StreakReading = Streak & { clockOffset: number };
@@ -52,4 +52,13 @@ export async function countSessions(): Promise<number> {
   const { count, error } = await supabase.from('prayer_sessions').select('id', { count: 'exact', head: true });
   if (error) throw error;
   return count ?? 0;
+}
+
+/** Every day with a prayer, using this phone's calendar. */
+export async function getActivity(): Promise<ActivityDay[]> {
+  const { data, error } = await supabase.rpc('get_activity', {
+    p_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+  });
+  if (error) throw error;
+  return data;
 }

@@ -127,7 +127,10 @@ function Navigator({ isSignedIn, isOnboarded }: { isSignedIn: boolean; isOnboard
         <Stack.Screen name="prayers/[id]" />
         <Stack.Screen name="prayers/[id]/edit" />
         <Stack.Screen name="prayers/[id]/answered" />
-        <Stack.Screen name="answered-prayers/index" options={{ headerShown: true, title: 'Answered prayers' }} />
+        <Stack.Screen name="answered-prayers/index" />
+        <Stack.Screen name="journal/new" />
+        <Stack.Screen name="journal/[id]" />
+        <Stack.Screen name="journal/[id]/edit" />
       </Stack.Protected>
       {/* Email links can arrive in any state. */}
       <Stack.Screen name="auth-callback" />

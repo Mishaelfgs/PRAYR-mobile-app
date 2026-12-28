@@ -53,6 +53,22 @@ export type AnsweredPrayer = {
   answered_at: string;
   created_at: string;
 };
+export type JournalEntry = {
+  id: string;
+  user_id: string;
+  title: string;
+  content: string;
+  mood: string | null;
+  prayer_request_id: string | null;
+  /** The day it is about, as "YYYY-MM-DD". */
+  entry_date: string;
+  created_at: string;
+  updated_at: string;
+};
+export type JournalDetails = Pick<JournalEntry, 'title' | 'content' | 'mood' | 'prayer_request_id' | 'entry_date'>;
+
+export type ActivityDay = { day: string; count: number };
+
 export type Testimony = Pick<AnsweredPrayer, 'title' | 'testimony' | 'answered_at'>;
 
 export type PrayerSession = {
@@ -97,6 +113,7 @@ export type Database = {
       profiles: Table<Profile, never, ProfileUpdate>;
       prayer_requests: Table<PrayerRequest, PrayerRequestInsert, PrayerRequestUpdate>;
       answered_prayers: Table<AnsweredPrayer, Testimony & { prayer_request_id: string }, Partial<Testimony>>;
+      prayer_journal: Table<JournalEntry, JournalDetails & { id: string }, Partial<JournalDetails>>;
       prayer_sessions: Table<PrayerSession, never, never>;
       notification_preferences: Table<
         NotificationPreferences,
@@ -115,6 +132,11 @@ export type Database = {
         Returns: { counted: boolean; streak: Streak };
       };
       get_streak: { Args: Record<never, never>; Returns: Streak };
+      search_journal: {
+        Args: { p_search: string; p_from: string | null; p_to: string | null; p_offset: number };
+        Returns: JournalEntry[];
+      };
+      get_activity: { Args: { p_timezone: string }; Returns: ActivityDay[] };
       list_timezones: { Args: Record<never, never>; Returns: string[] };
       delete_account: { Args: Record<never, never>; Returns: undefined };
     };

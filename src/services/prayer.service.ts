@@ -29,6 +29,21 @@ export async function deletePrayerRequest(id: string) {
   if (error) throw error;
 }
 
+/** Newest first. Includes testimonies whose prayer has since been deleted. */
+export async function listTestimonies(): Promise<AnsweredPrayer[]> {
+  const { data, error } = await supabase
+    .from('answered_prayers')
+    .select('*')
+    .order('answered_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteTestimony(id: string) {
+  const { error } = await supabase.from('answered_prayers').delete().eq('id', id);
+  if (error) throw error;
+}
+
 export async function getTestimony(requestId: string): Promise<AnsweredPrayer | null> {
   const { data, error } = await supabase
     .from('answered_prayers')

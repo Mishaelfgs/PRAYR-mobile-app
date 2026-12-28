@@ -34,6 +34,11 @@ export const statuses: readonly { value: PrayerStatus; label: string }[] = [
   { value: 'archived', label: 'Archived' },
 ];
 
+export const moods = ['Grateful', 'Peaceful', 'Joyful', 'Hopeful', 'Reflective', 'Anxious', 'Heavy'] as const;
+
+/** Streaks worth marking. */
+export const milestones = [1, 3, 7, 14, 30, 60, 100, 180, 365] as const;
+
 /** Keeps weekday reminders, scheduled once per day each, within the 64 iOS allows an app. */
 export const MAX_REMINDERS = 8;
 

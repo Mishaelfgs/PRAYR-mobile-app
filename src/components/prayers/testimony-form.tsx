@@ -1,11 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 
 import { BackButton } from '@/components/common/back-button';
 import { Button } from '@/components/common/button';
-import { ChoiceChips } from '@/components/common/choice-chips';
+import { DayField } from '@/components/common/day-field';
 import { FormField } from '@/components/common/form-field';
 import { FormScreen } from '@/components/common/form-screen';
 import { Notice } from '@/components/common/notice';
@@ -14,16 +13,8 @@ import { useGoBack } from '@/hooks/use-go-back';
 import { useMarkAnswered } from '@/hooks/use-prayer-requests';
 import { testimonySchema, type TestimonyForm as TestimonyValues } from '@/lib/validation';
 import type { AnsweredPrayer, PrayerRequest } from '@/types/database';
-import { daysAgo, fromDay, toDay } from '@/utils/dates';
+import { fromDay, toDay } from '@/utils/dates';
 import { friendlyError } from '@/utils/friendly-error';
-
-type When = 'today' | 'yesterday' | 'other';
-
-const whenOptions: { value: When; label: string }[] = [
-  { value: 'today', label: 'Today' },
-  { value: 'yesterday', label: 'Yesterday' },
-  { value: 'other', label: 'Another day' },
-];
 
 interface TestimonyFormProps {
   request: PrayerRequest;
@@ -33,7 +24,6 @@ interface TestimonyFormProps {
 export function TestimonyForm({ request, existing }: TestimonyFormProps) {
   const goBack = useGoBack();
   const save = useMarkAnswered(request.id);
-  const [when, setWhen] = useState<When>(existing ? 'other' : 'today');
   const { control, handleSubmit } = useForm<TestimonyValues>({
     resolver: zodResolver(testimonySchema),
     defaultValues: {
@@ -64,30 +54,7 @@ export function TestimonyForm({ request, existing }: TestimonyFormProps) {
       <View style={styles.form}>
         <FormField control={control} name="title" label="Title (optional)" />
         <FormField control={control} name="testimony" label="What happened? (optional)" multiline />
-        <Controller
-          control={control}
-          name="answeredOn"
-          render={({ field }) => (
-            <ChoiceChips
-              label="When was it answered?"
-              options={whenOptions}
-              value={when}
-              onChange={(next) => {
-                setWhen(next);
-                if (next !== 'other') field.onChange(toDay(daysAgo(next === 'today' ? 0 : 1)));
-              }}
-            />
-          )}
-        />
-        {when === 'other' ? (
-          <FormField
-            control={control}
-            name="answeredOn"
-            label="Date (year-month-day)"
-            placeholder="2026-01-31"
-            keyboardType="numbers-and-punctuation"
-          />
-        ) : null}
+        <DayField control={control} name="answeredOn" label="When was it answered?" />
       </View>
     </FormScreen>
   );

@@ -11,11 +11,9 @@ interface ScreenProps extends PropsWithChildren {
   subtitle?: string;
   /** Sits above the title, such as a back button. */
   header?: ReactNode;
-  /** Set when a native header already clears the status bar. */
-  hasHeader?: boolean;
 }
 
-export function Screen({ title, subtitle, header, hasHeader = false, children }: ScreenProps) {
+export function Screen({ title, subtitle, header, children }: ScreenProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -23,7 +21,7 @@ export function Screen({ title, subtitle, header, hasHeader = false, children }:
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: hasHeader ? spacing.lg : insets.top + spacing.xl },
+        { paddingTop: insets.top + spacing.xl },
       ]}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}>

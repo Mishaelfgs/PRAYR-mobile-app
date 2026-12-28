@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { countSessions, getStreak, listSessions, recordPrayer, SESSIONS_PER_PAGE } from '@/services/session.service';
+import { countSessions, getActivity, getStreak, listSessions, recordPrayer, SESSIONS_PER_PAGE } from '@/services/session.service';
 
 const streakKey = ['streak'];
 const sessionsKey = ['sessions'];
@@ -12,6 +12,10 @@ export function useStreak() {
 
 export function useSessionCount() {
   return useQuery({ queryKey: [...sessionsKey, 'count'], queryFn: countSessions });
+}
+
+export function useActivity() {
+  return useQuery({ queryKey: [...sessionsKey, 'activity'], queryFn: getActivity });
 }
 
 export function useSessionHistory() {

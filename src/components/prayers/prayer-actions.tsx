@@ -70,6 +70,11 @@ export function PrayerActions({ request }: { request: PrayerRequest }) {
           onPress={() => router.navigate({ pathname: '/prayers/[id]/answered', params })}
         />
       ) : null}
+      <Button
+        label="Write in my journal"
+        variant="secondary"
+        onPress={() => router.navigate({ pathname: '/journal/new', params: { requestId: id } })}
+      />
       <Button label="Edit prayer" variant="secondary" onPress={() => router.navigate({ pathname: '/prayers/[id]/edit', params })} />
       {status === 'active' ? (
         <Button

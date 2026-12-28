@@ -1,5 +1,5 @@
 import { categories } from '@/constants/prayer-options';
-import type { PrayerRequest, PrayerStatus } from '@/types/database';
+import type { AnsweredPrayer, PrayerRequest, PrayerStatus } from '@/types/database';
 
 /** Requests with this status that contain every word of the search. */
 export function filterRequests(requests: readonly PrayerRequest[], status: PrayerStatus, search: string) {
@@ -37,4 +37,12 @@ export function allCategories(requests: readonly PrayerRequest[]): string[] {
 /** Reuses an existing category when only the capitals differ. */
 export function matchCategory(name: string, options: readonly string[]): string {
   return options.find((option) => option.toLowerCase() === name.trim().toLowerCase()) ?? name.trim();
+}
+
+/** Testimonies with their prayers, leaving out any whose prayer was made active or archived again. */
+export function answeredTimeline(testimonies: readonly AnsweredPrayer[], requests: readonly PrayerRequest[]) {
+  const byId = new Map(requests.map((request) => [request.id, request]));
+  return testimonies
+    .map((testimony) => ({ testimony, request: byId.get(testimony.prayer_request_id ?? '') }))
+    .filter(({ request }) => !request || request.status === 'answered');
 }

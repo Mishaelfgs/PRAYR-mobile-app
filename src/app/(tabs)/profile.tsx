@@ -42,7 +42,7 @@ export default function ProfileScreen() {
       <Card style={styles.card}>
         <AppText variant="heading">Privacy</AppText>
         <AppText color="textMuted">
-          Your prayers are stored in PRAYR&apos;s database, and access rules let only your account read them. They
+          Your prayers and journal are stored in PRAYR&apos;s database, and access rules let only your account read them. They
           travel over an encrypted connection. They are not end-to-end encrypted, so whoever operates the
           database could technically reach them. We never share them or send them to AI services.
         </AppText>

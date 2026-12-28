@@ -40,14 +40,25 @@ export const prayerRequestSchema = z.object({
 });
 export type PrayerRequestForm = z.infer<typeof prayerRequestSchema>;
 
+const pastDay = z
+  .string()
+  .trim()
+  .refine((day) => fromDay(day) !== null, 'Enter a date like 2026-01-31.')
+  // Days in this form sort as text.
+  .refine((day) => day <= toDay(new Date()), 'Choose today or an earlier day.');
+
+export const journalSchema = z.object({
+  title: z.string().trim().min(1, 'Give this entry a title.').max(120, 'Use 120 characters or fewer.'),
+  content: z.string().trim().max(20000, 'Use 20,000 characters or fewer.'),
+  day: pastDay,
+  mood: z.string(),
+  requestId: z.string(),
+});
+export type JournalForm = z.infer<typeof journalSchema>;
+
 export const testimonySchema = z.object({
   title: z.string().trim().max(120, 'Use 120 characters or fewer.'),
   testimony: z.string().trim().max(5000, 'Use 5,000 characters or fewer.'),
-  answeredOn: z
-    .string()
-    .trim()
-    .refine((day) => fromDay(day) !== null, 'Enter a date like 2026-01-31.')
-    // Days in this form sort as text.
-    .refine((day) => day <= toDay(new Date()), 'Choose today or an earlier day.'),
+  answeredOn: pastDay,
 });
 export type TestimonyForm = z.infer<typeof testimonySchema>;

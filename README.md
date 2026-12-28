@@ -110,6 +110,6 @@ The `push_subscriptions` table is ready for them. Turning them on also means rem
 
 ## Status
 
-Phases 1 to 5 are built: design foundation, accounts, onboarding, database and access rules,
-prayer requests, prayer sessions with the streak engine, and reminders with settings. The
-journal, answered prayers timeline and activity calendar are Phase 6.
+Phases 1 to 6 are built: design foundation, accounts, onboarding, database and access rules,
+prayer requests, prayer sessions with the streak engine, reminders with settings, the
+journal, the answered prayers timeline and the activity calendar.

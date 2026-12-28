@@ -3,14 +3,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   createPrayerRequest,
   deletePrayerRequest,
+  deleteTestimony,
   getTestimony,
   listPrayerRequests,
+  listTestimonies,
   markAnswered,
   updatePrayerRequest,
 } from '@/services/prayer.service';
 import type { PrayerRequestUpdate, Testimony } from '@/types/database';
 
 const prayerRequestsKey = ['prayer-requests'];
+const testimoniesKey = ['testimonies'];
 const testimonyKey = (requestId: string) => ['testimony', requestId];
 
 export function usePrayerRequests() {
@@ -28,6 +31,18 @@ export function usePrayerRequest(id: string) {
 
 export function useTestimony(requestId: string, enabled = true) {
   return useQuery({ queryKey: testimonyKey(requestId), queryFn: () => getTestimony(requestId), enabled });
+}
+
+export function useTestimonies() {
+  return useQuery({ queryKey: testimoniesKey, queryFn: listTestimonies });
+}
+
+export function useDeleteTestimony() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteTestimony,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: testimoniesKey }),
+  });
 }
 
 export function useCreatePrayerRequest() {
@@ -52,6 +67,7 @@ export function useDeletePrayerRequest(id: string) {
     mutationFn: () => deletePrayerRequest(id),
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: testimonyKey(id) });
+      void queryClient.invalidateQueries({ queryKey: testimoniesKey });
       return queryClient.invalidateQueries({ queryKey: prayerRequestsKey });
     },
   });
@@ -66,6 +82,7 @@ export function useMarkAnswered(id: string) {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: prayerRequestsKey }),
         queryClient.invalidateQueries({ queryKey: testimonyKey(id) }),
+        queryClient.invalidateQueries({ queryKey: testimoniesKey }),
       ]),
   });
 }
