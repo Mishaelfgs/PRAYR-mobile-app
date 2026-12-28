@@ -54,7 +54,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest && npm run test:db",
-    "test:db": "node --test supabase/tests/access.test.mjs"
+    "test:db": "node --test \"supabase/tests/*.test.mjs\""
   },
   "private": true,
   "jest": {

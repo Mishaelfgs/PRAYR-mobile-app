@@ -44,7 +44,17 @@ export function PrayerActions({ request }: { request: PrayerRequest }) {
     <View style={styles.actions}>
       {error ? <Notice tone="error" message={friendlyError(error)} /> : null}
       {status === 'active' ? (
-        <Button label="Mark as answered" onPress={() => router.navigate({ pathname: '/prayers/[id]/answered', params })} />
+        <>
+          <Button
+            label="Start Praying"
+            onPress={() => router.navigate({ pathname: '/pray', params: { requestId: id } })}
+          />
+          <Button
+            label="Mark as answered"
+            variant="secondary"
+            onPress={() => router.navigate({ pathname: '/prayers/[id]/answered', params })}
+          />
+        </>
       ) : (
         <Button
           label="Make active again"

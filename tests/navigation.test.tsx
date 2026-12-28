@@ -3,6 +3,8 @@ import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-li
 import * as authService from '@/services/auth.service';
 import * as profileService from '@/services/profile.service';
 import * as prayerService from '@/services/prayer.service';
+import { getStreak } from '@/services/session.service';
+import { makeStreak } from './fixtures';
 import type { Profile } from '@/types/database';
 
 let mockSession: { user: { id: string } } | null = null;
@@ -23,6 +25,7 @@ jest.mock('@/lib/supabase', () => ({
 jest.mock('@/services/auth.service');
 jest.mock('@/services/profile.service');
 jest.mock('@/services/prayer.service');
+jest.mock('@/services/session.service');
 
 const profile: Profile = {
   id: 'user-1',
@@ -39,6 +42,7 @@ const profile: Profile = {
 
 beforeEach(() => {
   jest.resetAllMocks();
+  jest.mocked(getStreak).mockResolvedValue(makeStreak());
   mockSession = { user: { id: 'user-1' } };
   jest.mocked(prayerService.listPrayerRequests).mockResolvedValue([]);
 });

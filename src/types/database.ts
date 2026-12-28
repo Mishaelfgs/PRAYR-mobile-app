@@ -55,6 +55,30 @@ export type AnsweredPrayer = {
 };
 export type Testimony = Pick<AnsweredPrayer, 'title' | 'testimony' | 'answered_at'>;
 
+export type PrayerSession = {
+  id: string;
+  user_id: string;
+  prayer_request_id: string | null;
+  client_event_id: string;
+  completed_at: string;
+  duration_seconds: number | null;
+  notes: string | null;
+  /** The streak this prayer reached, or null when it was recorded without counting. */
+  streak_count: number | null;
+  created_at: string;
+};
+
+export type Streak = {
+  current: number;
+  longest: number;
+  total_periods: number;
+  last_completed_at: string | null;
+  expires_at: string | null;
+  next_counts_at: string | null;
+  is_active: boolean;
+  server_now: string;
+};
+
 export type NotificationPreferences = {
   id: string;
   user_id: string;
@@ -73,6 +97,7 @@ export type Database = {
       profiles: Table<Profile, never, ProfileUpdate>;
       prayer_requests: Table<PrayerRequest, PrayerRequestInsert, PrayerRequestUpdate>;
       answered_prayers: Table<AnsweredPrayer, Testimony & { prayer_request_id: string }, Partial<Testimony>>;
+      prayer_sessions: Table<PrayerSession, never, never>;
       notification_preferences: Table<
         NotificationPreferences,
         never,
@@ -85,6 +110,11 @@ export type Database = {
         Args: { p_enabled: boolean; p_times: string[]; p_frequency: ReminderFrequency; p_timezone: string };
         Returns: undefined;
       };
+      record_prayer: {
+        Args: { p_client_event_id: string; p_prayer_request_id: string | null; p_duration_seconds: number | null };
+        Returns: { counted: boolean; streak: Streak };
+      };
+      get_streak: { Args: Record<never, never>; Returns: Streak };
       list_timezones: { Args: Record<never, never>; Returns: string[] };
       delete_account: { Args: Record<never, never>; Returns: undefined };
     };

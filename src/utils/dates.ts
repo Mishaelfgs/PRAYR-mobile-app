@@ -17,6 +17,11 @@ export function daysAgo(days: number, from = new Date()): Date {
   return new Date(from.getFullYear(), from.getMonth(), from.getDate() - days, 12);
 }
 
+/** An ISO timestamp as a local time, such as "7:00 PM". */
+export function formatTimeOfDay(iso: string): string {
+  return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+}
+
 /** An ISO timestamp as a short local date, such as "28 Dec 2026". */
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));

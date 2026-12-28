@@ -2,11 +2,11 @@ import { ActivityIndicator, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/common/app-text';
 import { PressableScale } from '@/components/common/pressable-scale';
-import type { ThemeColors } from '@/constants/colors';
+import { palette, type ThemeColors } from '@/constants/colors';
 import { minTouch, radius, spacing } from '@/constants/spacing';
 import { useTheme } from '@/hooks/use-theme';
 
-type ButtonVariant = 'primary' | 'secondary' | 'text' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'text' | 'danger' | 'gold';
 
 interface ButtonProps {
   label: string;
@@ -21,6 +21,7 @@ const labelColors: Record<ButtonVariant, keyof ThemeColors> = {
   secondary: 'text',
   text: 'accent',
   danger: 'danger',
+  gold: 'onGold',
 };
 
 export function Button({ label, onPress, variant = 'primary', loading = false, disabled = false }: ButtonProps) {
@@ -36,6 +37,7 @@ export function Button({ label, onPress, variant = 'primary', loading = false, d
         styles.button,
         variant === 'primary' && { backgroundColor: colors.primary },
         (variant === 'secondary' || variant === 'danger') && { borderWidth: 1, borderColor: colors.border },
+        variant === 'gold' && { backgroundColor: palette.gold },
         variant === 'text' && styles.text,
         disabled && styles.disabled,
       ]}>

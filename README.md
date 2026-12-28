@@ -78,9 +78,21 @@ Google sign-in is optional: enable the provider in Supabase, then set
 - Applied migrations are never edited; add a new one.
 - `tests/resolver.js` works around a Jest gap in Reanimated 4.7.1.
 
+## The streak engine
+
+`supabase/migrations/20261228000400_prayer_sessions.sql` holds all of it. The app sends "I
+prayed" with an id made once per prayer; the server decides the time and the streak.
+
+- A streak lasts 24 hours from the last prayer that counted.
+- A prayer counts when none has counted in the past **12 hours**. Others are recorded in
+  history without changing the streak. To change the gap or the 24 hours, add a migration
+  that replaces `streak_minimum_gap()` or `streak_window()`.
+- An expired streak reads as zero straight away. Nothing has to run to reset it.
+- The countdown on the phone is only a display, corrected to the server's clock.
+
 ## Status
 
-Phases 1 to 3 are built: design foundation, accounts, onboarding, database and access
-rules, and prayer requests (add, edit, search, archive, answer with a testimony, delete).
-Prayer sessions and streaks are Phase 4, sending reminders Phase 5, and the journal,
-answered prayers timeline and progress Phase 6.
+Phases 1 to 4 are built: design foundation, accounts, onboarding, database and access
+rules, prayer requests, and prayer sessions with the streak engine, countdown and history.
+Sending reminders is Phase 5, and the journal, answered prayers timeline and activity
+calendar Phase 6.

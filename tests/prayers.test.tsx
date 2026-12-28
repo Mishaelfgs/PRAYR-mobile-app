@@ -1,6 +1,8 @@
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 
 import * as prayerService from '@/services/prayer.service';
+import { getStreak } from '@/services/session.service';
+import { makeStreak } from './fixtures';
 import * as profileService from '@/services/profile.service';
 import type { AnsweredPrayer, PrayerRequest } from '@/types/database';
 import { daysAgo, toDay } from '@/utils/dates';
@@ -20,6 +22,7 @@ jest.mock('@/lib/supabase', () => ({
 jest.mock('@/services/auth.service');
 jest.mock('@/services/profile.service');
 jest.mock('@/services/prayer.service');
+jest.mock('@/services/session.service');
 
 const service = jest.mocked(prayerService);
 const offline = new TypeError('Network request failed');
@@ -45,6 +48,7 @@ let testimony: AnsweredPrayer | null;
 
 beforeEach(() => {
   jest.resetAllMocks();
+  jest.mocked(getStreak).mockResolvedValue(makeStreak());
   saved = [request({}), request({ id: 'job', title: 'New job', description: '', category: 'Career', status: 'archived' })];
   testimony = null;
   jest.mocked(profileService.getProfile).mockResolvedValue({

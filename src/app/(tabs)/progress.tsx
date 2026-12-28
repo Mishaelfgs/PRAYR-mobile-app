@@ -1,24 +1,36 @@
-import CalendarHeart from 'lucide-react-native/icons/calendar-heart';
+import { useRouter } from 'expo-router';
 
-import { EmptyState } from '@/components/common/empty-state';
+import { Button } from '@/components/common/button';
+import { Notice } from '@/components/common/notice';
 import { Screen } from '@/components/common/screen';
 import { StatGrid } from '@/components/progress/stat-grid';
-
-// Prayers can't be recorded until sessions are built, so these are true zeros.
-const stats = ['Current streak', 'Longest streak', 'Prayer sessions', 'Answered prayers'].map((label) => ({
-  label,
-  value: 0,
-}));
+import { useNow } from '@/hooks/use-now';
+import { usePrayerRequests } from '@/hooks/use-prayer-requests';
+import { useSessionCount, useStreak } from '@/hooks/use-streak';
+import { friendlyError } from '@/utils/friendly-error';
+import { streakAt } from '@/utils/streak';
 
 export default function ProgressScreen() {
+  const router = useRouter();
+  const now = useNow();
+  const streak = useStreak();
+  const sessions = useSessionCount();
+  const requests = usePrayerRequests();
+  const error = streak.error ?? sessions.error ?? requests.error;
+  const having = (status: string) => requests.data?.filter((request) => request.status === status).length;
+  const stats = [
+    { label: 'Current streak', value: streak.data && streakAt(streak.data, now).current },
+    { label: 'Longest streak', value: streak.data?.longest },
+    { label: 'Prayer sessions', value: sessions.data },
+    { label: 'Completed periods', value: streak.data?.total_periods },
+    { label: 'Active prayers', value: having('active') },
+    { label: 'Answered prayers', value: having('answered') },
+  ];
   return (
     <Screen title="Progress" subtitle="Your rhythm, at your own pace.">
+      {error ? <Notice tone="error" message={friendlyError(error)} /> : null}
       <StatGrid stats={stats} />
-      <EmptyState
-        icon={CalendarHeart}
-        title="Your rhythm will show here."
-        message="Each day you pray will add a little colour to your calendar."
-      />
+      <Button label="Prayer history" variant="secondary" onPress={() => router.navigate('/history')} />
     </Screen>
   );
 }

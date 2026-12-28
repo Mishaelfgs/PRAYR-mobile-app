@@ -2,14 +2,14 @@ import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
 import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
 import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { Fraunces_500Medium } from '@expo-google-fonts/fraunces/500Medium';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { AppState, Platform, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/common/button';
 import { MessageScreen } from '@/components/common/message-screen';
@@ -27,6 +27,13 @@ void SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts({ DMSans_400Regular, DMSans_500Medium, DMSans_700Bold, Fraunces_500Medium });
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000 } } }));
+
+  // Refreshes what is on screen when the app comes back to the front. Browsers do this already.
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const subscription = AppState.addEventListener('change', (state) => focusManager.setFocused(state === 'active'));
+    return () => subscription.remove();
+  }, []);
 
   // If a font fails, carry on with the system font rather than a stuck splash screen.
   if (!loaded && !error) return null;
@@ -109,6 +116,8 @@ function Navigator({ isSignedIn, isOnboarded }: { isSignedIn: boolean; isOnboard
       {/* Without redirectTo, going to "/" while the tabs are locked would do nothing. */}
       <Stack.Protected guard={isSignedIn && isOnboarded} redirectTo={isSignedIn ? 'onboarding' : '(auth)'}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="pray" />
+        <Stack.Screen name="history" />
         <Stack.Screen name="prayers/new" />
         <Stack.Screen name="prayers/[id]" />
         <Stack.Screen name="prayers/[id]/edit" />

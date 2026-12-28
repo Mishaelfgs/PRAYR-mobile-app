@@ -30,6 +30,8 @@ export interface ThemeColors {
   hero: string;
   onHero: string;
   onHeroMuted: string;
+  /** Text on solid gold, which is the same in both themes. */
+  onGold: string;
 }
 
 export const lightColors: ThemeColors = {
@@ -51,6 +53,7 @@ export const lightColors: ThemeColors = {
   hero: palette.midnight,
   onHero: palette.cream,
   onHeroMuted: '#B5B0CC',
+  onGold: palette.midnight,
 };
 
 export const darkColors: ThemeColors = {
@@ -72,4 +75,5 @@ export const darkColors: ThemeColors = {
   hero: palette.darkSurface,
   onHero: palette.cream,
   onHeroMuted: '#B5B0CC',
+  onGold: palette.midnight,
 };

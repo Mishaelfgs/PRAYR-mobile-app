@@ -13,6 +13,7 @@ const messages: Record<string, string> = {
   flow_state_not_found: 'This link has already been used or has expired. Please request a new one.',
   bad_code_verifier: 'This link was already used, or was requested on another phone. Please request a new one.',
   pkce_code_verifier_not_found: 'This link was already used, or was requested on another phone. Please request a new one.',
+  PGRST202: "PRAYR's database needs its latest update before this will work.",
   PGRST116: "We couldn't find this prayer. It may have been deleted.",
   '22023': "That timezone isn't recognised. Please choose another.",
 };

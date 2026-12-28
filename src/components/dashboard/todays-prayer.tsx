@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/common/app-text';
 import { Button } from '@/components/common/button';
@@ -17,14 +17,26 @@ export function TodaysPrayer() {
   if (error) return <Notice tone="error" message={friendlyError(error)} />;
   if (!data) return null;
   const request = pickTodaysPrayer(data);
-  if (request) return <PrayerRequestCard request={request} />;
+  if (request) {
+    return (
+      <View style={styles.today}>
+        <PrayerRequestCard request={request} />
+        <Button
+          label="Start Praying"
+          onPress={() => router.navigate({ pathname: '/pray', params: { requestId: request.id } })}
+        />
+        <Button label="Choose another prayer" variant="text" onPress={() => router.navigate('/prayers')} />
+      </View>
+    );
+  }
   return (
     <Card style={styles.empty}>
       <AppText variant="heading">Nothing here yet.</AppText>
       <AppText color="textMuted">{"What's on your heart?"}</AppText>
+      <Button label="Start Praying" onPress={() => router.navigate('/pray')} />
       <Button label="Add a prayer" variant="secondary" onPress={() => router.navigate('/prayers/new')} />
     </Card>
   );
 }
 
-const styles = StyleSheet.create({ empty: { gap: spacing.md } });
+const styles = StyleSheet.create({ today: { gap: spacing.md }, empty: { gap: spacing.md } });

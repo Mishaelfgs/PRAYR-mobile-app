@@ -22,8 +22,7 @@ export default function HomeScreen() {
 
   return (
     <Screen title={greetingFor(now, profile?.full_name)} subtitle="Consistency in prayer, one moment at a time.">
-      {/* Prayers can't be recorded until sessions are built, so zero is accurate. */}
-      <StreakCard current={0} longest={0} totalPeriods={0} />
+      <StreakCard />
       <Section title="Today's Prayer">
         <TodaysPrayer />
       </Section>
