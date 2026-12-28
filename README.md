@@ -117,8 +117,13 @@ The `push_subscriptions` table is ready for them. Turning them on also means rem
   claimed by a phone could be used to fake a streak.
 - Other changes need a connection, and say so.
 
+## Releasing
+
+See [docs/RELEASE.md](docs/RELEASE.md) for test builds and what the app stores require.
+
 ## Status
 
-Phases 1 to 7 are built: design foundation, accounts, onboarding, database and access rules,
-prayer requests, prayer sessions with the streak engine, reminders with settings, the
-journal, the answered prayers timeline, the activity calendar, and offline use.
+All eight phases of the plan are built except two parts that need the owner's accounts:
+push notifications from a server, and the store builds themselves. Profile pictures and any
+AI features are not built. PRAYR has been tested automatically and in a browser, but not yet
+on a real phone.
