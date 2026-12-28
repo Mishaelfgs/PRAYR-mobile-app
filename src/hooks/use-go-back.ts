@@ -1,7 +1,8 @@
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 
-/** Back to the previous screen, or to My Prayers when this one was opened directly. */
+/** Back to the previous screen, or to the nearest tab when this one was opened directly. */
 export function useGoBack() {
   const router = useRouter();
-  return () => (router.canGoBack() ? router.back() : router.replace('/prayers'));
+  const nearestTab = usePathname().startsWith('/settings') ? '/profile' : '/prayers';
+  return () => (router.canGoBack() ? router.back() : router.replace(nearestTab));
 }

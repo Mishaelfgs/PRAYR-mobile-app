@@ -13,6 +13,7 @@ import { AppState, Platform, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/common/button';
 import { MessageScreen } from '@/components/common/message-screen';
+import { NotificationSync } from '@/components/reminders/notification-sync';
 import { fonts } from '@/constants/typography';
 import { PreferencesProvider } from '@/hooks/use-preferences';
 import { useProfile } from '@/hooks/use-profile';
@@ -81,6 +82,7 @@ function Root() {
           message="Copy .env.example to .env.local, add your project URL and publishable key, then restart the dev server."
         />
       )}
+      {profile.data?.onboarding_completed ? <NotificationSync /> : null}
       {session && !profile.data && profile.error ? (
         <View style={StyleSheet.absoluteFill}>
           <MessageScreen title="We couldn't open your account" message={friendlyError(profile.error)}>
@@ -118,6 +120,9 @@ function Navigator({ isSignedIn, isOnboarded }: { isSignedIn: boolean; isOnboard
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="pray" />
         <Stack.Screen name="history" />
+        <Stack.Screen name="settings/profile" />
+        <Stack.Screen name="settings/reminders" />
+        <Stack.Screen name="settings/password" />
         <Stack.Screen name="prayers/new" />
         <Stack.Screen name="prayers/[id]" />
         <Stack.Screen name="prayers/[id]/edit" />

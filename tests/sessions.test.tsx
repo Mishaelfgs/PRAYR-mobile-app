@@ -73,6 +73,7 @@ describe('praying', () => {
     await press('Yes, I Have Prayed');
     expect(await screen.findByText('Your prayer is complete.')).toBeTruthy();
     const [first, second] = sessions.recordPrayer.mock.calls;
+    expect(first[0].eventId).toMatch(/^[0-9a-f-]{36}$/);
     expect(second[0].eventId).toBe(first[0].eventId);
   });
 

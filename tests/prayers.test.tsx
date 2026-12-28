@@ -114,6 +114,7 @@ it('keeps what was typed when saving fails, and retries with the same id', async
   await press('Save prayer');
   await waitFor(() => expect(service.createPrayerRequest).toHaveBeenCalledTimes(2));
   const [first, second] = service.createPrayerRequest.mock.calls;
+  expect(first[0].id).toMatch(/^[0-9a-f-]{36}$/);
   expect(second[0].id).toBe(first[0].id);
 });
 

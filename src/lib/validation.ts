@@ -7,8 +7,10 @@ const newPassword = z.string().min(8, 'Use at least 8 characters.').max(72, 'Use
 
 export const loginSchema = z.object({ email, password: z.string().min(1, 'Enter your password.') });
 
+const fullName = z.string().trim().min(1, 'Tell us what to call you.').max(80, 'Use 80 characters or fewer.');
+
 export const signupSchema = z.object({
-  fullName: z.string().trim().min(1, 'Tell us what to call you.').max(80, 'Use 80 characters or fewer.'),
+  fullName,
   email,
   password: newPassword,
 });
@@ -21,6 +23,13 @@ export const resetPasswordSchema = z
     path: ['confirmation'],
     message: "These passwords don't match.",
   });
+
+export const changePasswordSchema = resetPasswordSchema.safeExtend({ current: z.string().min(1, 'Enter your current password.') });
+
+export const profileSchema = z.object({
+  fullName,
+  prayerTimes: z.array(z.enum(['early_morning', 'morning', 'afternoon', 'evening', 'night', 'multiple'])),
+});
 
 export const prayerRequestSchema = z.object({
   title: z.string().trim().min(1, 'Give your prayer a short title.').max(120, 'Use 120 characters or fewer.'),

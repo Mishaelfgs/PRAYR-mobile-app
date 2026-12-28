@@ -1,7 +1,9 @@
+import { useRouter } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { AccountActions } from '@/components/auth/account-actions';
 import { AppText } from '@/components/common/app-text';
+import { Button } from '@/components/common/button';
 import { Card } from '@/components/common/card';
 import { Screen } from '@/components/common/screen';
 import { SegmentedControl } from '@/components/common/segmented-control';
@@ -17,10 +19,17 @@ const themes: { value: ThemePreference; label: string }[] = [
 ];
 
 export default function ProfileScreen() {
+  const router = useRouter();
   const { preferences, updatePreferences } = usePreferences();
   const { data: profile } = useProfile();
   return (
     <Screen title={profile?.full_name || 'Profile'} subtitle={profile?.email ?? undefined}>
+      <Card style={styles.card}>
+        <AppText variant="heading">Settings</AppText>
+        <Button label="Edit profile" variant="secondary" onPress={() => router.navigate('/settings/profile')} />
+        <Button label="Reminders" variant="secondary" onPress={() => router.navigate('/settings/reminders')} />
+        <Button label="Change password" variant="secondary" onPress={() => router.navigate('/settings/password')} />
+      </Card>
       <Card style={styles.card}>
         <AppText variant="heading">Appearance</AppText>
         <SegmentedControl

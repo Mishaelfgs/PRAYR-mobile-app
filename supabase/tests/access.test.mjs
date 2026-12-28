@@ -34,6 +34,11 @@ describe('new accounts', () => {
     assert.deepEqual(rows, [{ full_name: 'Ana', email: 'ana@example.com', onboarding_completed: false, current_streak: 0, enabled: false }]);
   });
 
+  it('do not name prayers on the lock screen until asked', async () => {
+    assert.equal((await as(ana, 'select prayer_request_reminders as named from notification_preferences')).rows[0].named, false);
+    assert.equal((await as(ana, 'update notification_preferences set prayer_request_reminders = true, streak_alerts = false')).affectedRows, 1);
+  });
+
   it('are not blocked by an over-long name', async () => {
     assert.equal((await as(ben, 'select full_name from profiles')).rows[0].full_name.length, 80);
   });

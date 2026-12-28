@@ -34,3 +34,15 @@ export async function listTimezones(): Promise<string[]> {
   if (error) throw error;
   return data;
 }
+
+export type NotificationChoices = Partial<Pick<NotificationPreferences, 'streak_alerts' | 'prayer_request_reminders'>>;
+
+export async function updateNotificationChoices(userId: string, choices: NotificationChoices) {
+  const { error } = await supabase
+    .from('notification_preferences')
+    .update(choices)
+    .eq('user_id', userId)
+    .select('id')
+    .single();
+  if (error) throw error;
+}

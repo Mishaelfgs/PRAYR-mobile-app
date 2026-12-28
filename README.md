@@ -90,9 +90,26 @@ prayed" with an id made once per prayer; the server decides the time and the str
 - An expired streak reads as zero straight away. Nothing has to run to reset it.
 - The countdown on the phone is only a display, corrected to the server's clock.
 
+## Reminders
+
+Reminders are scheduled on the phone itself, so they arrive with the app closed and need no
+server. `src/utils/reminder-plan.ts` decides what to schedule, and `NotificationSync` replaces
+the whole schedule whenever the person's choices, streak or prayers change.
+
+- Times follow the phone's own clock, like an alarm.
+- The streak alert comes two hours before the end, or at 9 pm the evening before when that
+  would fall between 10 pm and 7 am.
+- Prayer titles appear in notifications only if the person switches that on.
+- Praying on one phone does not update alerts on a second phone until PRAYR is opened there.
+
+**Push notifications from a server are not built.** They need things only the project owner
+can create: an Expo account and EAS project, a development build (Expo Go on Android cannot
+receive them), Firebase credentials for Android, and a paid Apple Developer account for iOS.
+The `push_subscriptions` table is ready for them. Turning them on also means removing
+`enableRemoteNotifications: false` from `app.json`.
+
 ## Status
 
-Phases 1 to 4 are built: design foundation, accounts, onboarding, database and access
-rules, prayer requests, and prayer sessions with the streak engine, countdown and history.
-Sending reminders is Phase 5, and the journal, answered prayers timeline and activity
-calendar Phase 6.
+Phases 1 to 5 are built: design foundation, accounts, onboarding, database and access rules,
+prayer requests, prayer sessions with the streak engine, and reminders with settings. The
+journal, answered prayers timeline and activity calendar are Phase 6.

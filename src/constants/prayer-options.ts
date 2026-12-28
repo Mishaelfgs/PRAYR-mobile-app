@@ -34,6 +34,9 @@ export const statuses: readonly { value: PrayerStatus; label: string }[] = [
   { value: 'archived', label: 'Archived' },
 ];
 
+/** Keeps weekday reminders, scheduled once per day each, within the 64 iOS allows an app. */
+export const MAX_REMINDERS = 8;
+
 /** Hourly from 4 am to 11 pm, as 24-hour "HH:mm". */
 export const reminderHours = Array.from({ length: 20 }, (_, index) => `${String(index + 4).padStart(2, '0')}:00`);
 

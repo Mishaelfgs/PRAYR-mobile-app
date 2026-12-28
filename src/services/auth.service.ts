@@ -40,6 +40,12 @@ export async function updatePassword(password: string) {
   if (error) throw error;
 }
 
+/** Checks the current password first, so an unlocked phone is not enough to take over an account. */
+export async function changePassword(email: string, current: string, next: string) {
+  await signIn(email, current);
+  await updatePassword(next);
+}
+
 const exchanges = new Map<string, Promise<void>>();
 
 /**
