@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { AccountActions } from '@/components/auth/account-actions';
+import { PolicyLink } from '@/components/auth/policy-link';
 import { AppText } from '@/components/common/app-text';
 import { Avatar } from '@/components/common/avatar';
 import { Button } from '@/components/common/button';
@@ -50,6 +51,7 @@ export default function ProfileScreen() {
           travel over an encrypted connection. They are not end-to-end encrypted, so whoever operates the
           database could technically reach them. We never share them or send them to AI services.
         </AppText>
+        <PolicyLink />
       </Card>
       <AccountActions />
     </Screen>

@@ -1,3 +1,4 @@
+import { policyVersion } from '@/constants/policy';
 import { supabase } from '@/lib/supabase';
 import type { Profile, ProfileUpdate } from '@/types/database';
 
@@ -11,6 +12,13 @@ export async function updateProfile(userId: string, change: ProfileUpdate): Prom
   const { data, error } = await supabase.from('profiles').update(change).eq('id', userId).select('*').single();
   if (error) throw error;
   return data;
+}
+
+/** Someone has said they are 18 or over and agreed to the policy. The server notes the time. */
+export async function acceptPolicy(userId: string): Promise<Profile> {
+  const { error } = await supabase.rpc('accept_policy', { p_version: policyVersion });
+  if (error) throw error;
+  return getProfile(userId);
 }
 
 // One photo per person, in private storage that only they can open.

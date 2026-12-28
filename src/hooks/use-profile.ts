@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 
 import { useSession } from '@/hooks/use-session';
 import { choosePhoto } from '@/lib/photo';
-import { getPhoto, getProfile, removePhoto, savePhoto, updateProfile } from '@/services/profile.service';
+import { acceptPolicy, getPhoto, getProfile, removePhoto, savePhoto, updateProfile } from '@/services/profile.service';
 import type { Profile, ProfileUpdate } from '@/types/database';
 
 const profileKey = (userId: string | undefined) => ['profile', userId];
@@ -29,6 +29,7 @@ function useProfileMutation<Input>(change: (userId: string, input: Input) => Pro
 }
 
 export const useUpdateProfile = () => useProfileMutation<ProfileUpdate>(updateProfile);
+export const useAcceptPolicy = () => useProfileMutation<void>(acceptPolicy);
 export const useRemovePhoto = () => useProfileMutation<void>(removePhoto);
 export const useChangePhoto = () =>
   useProfileMutation<void>(async (userId) => {

@@ -16,6 +16,9 @@ export type Profile = {
   prayer_times: PrayerTime[];
   onboarding_step: number;
   onboarding_completed: boolean;
+  /** Missing when read before the database had it. Null when the person has not agreed yet. */
+  policy_accepted_at?: string | null;
+  policy_version?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -138,6 +141,7 @@ export type Database = {
       };
       get_activity: { Args: { p_timezone: string }; Returns: ActivityDay[] };
       list_timezones: { Args: Record<never, never>; Returns: string[] };
+      accept_policy: { Args: { p_version: string }; Returns: undefined };
       delete_account: { Args: Record<never, never>; Returns: undefined };
     };
     Enums: Record<never, never>;

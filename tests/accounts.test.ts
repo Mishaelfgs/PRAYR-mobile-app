@@ -20,7 +20,7 @@ jest.mock('expo-crypto', () => ({
 
 describe('forms', () => {
   it('trims names and emails, and requires a longer password', () => {
-    const valid = { fullName: ' Ana ', email: ' ana@example.com ', password: 'long enough' };
+    const valid = { fullName: ' Ana ', email: ' ana@example.com ', password: 'long enough', isAdult: true, agrees: true };
     expect(signupSchema.parse(valid)).toMatchObject({ fullName: 'Ana', email: 'ana@example.com' });
     expect(signupSchema.safeParse({ ...valid, password: 'short' }).success).toBe(false);
   });

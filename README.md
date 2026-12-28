@@ -118,6 +118,13 @@ crops and redraws the photo to 512 by 512 first, which drops hidden details such
 Deleting an account from the app removes the photo first, because the database cannot remove
 stored files. **If you delete a user from the Supabase dashboard, delete their photo too.**
 
+## Consent
+
+Prayers can show religious beliefs, so sign-up asks for age (18 or over) and consent. Anyone
+without a recorded agreement (older accounts, Google sign-in) sees `src/app/consent.tsx` first.
+The server records the time and the policy version. `docs/privacy.html` is the published policy;
+change its date and `src/constants/policy.ts` together, which a test checks.
+
 ## Working offline
 
 - The profile, prayers, streak, history and reminder settings are saved on the phone,

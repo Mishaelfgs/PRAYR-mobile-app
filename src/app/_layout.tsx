@@ -62,6 +62,7 @@ function Root() {
   const session = useSession();
   const profile = useProfile();
   const isSettled = !isSupabaseConfigured || session === null || (session !== undefined && !profile.isPending);
+  const mustConsent = profile.data?.policy_accepted_at === null;
   // Stays true after the first time: unmounting the navigator while a new session
   // loads would throw someone out of the password reset screen.
   const [hasStarted, setHasStarted] = useState(false);
@@ -82,14 +83,18 @@ function Root() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {isSupabaseConfigured ? (
         // Someone counts as signed in once their profile is known, since it decides where they go.
-        <Navigator isSignedIn={profile.data !== undefined} isOnboarded={profile.data?.onboarding_completed ?? false} />
+        <Navigator
+          isSignedIn={profile.data !== undefined}
+          mustConsent={mustConsent}
+          isOnboarded={profile.data?.onboarding_completed ?? false}
+        />
       ) : (
         <MessageScreen
           title="Connect Supabase"
           message="Copy .env.example to .env.local, add your project URL and publishable key, then restart the dev server."
         />
       )}
-      {profile.data?.onboarding_completed ? (
+      {profile.data?.onboarding_completed && !mustConsent ? (
         <>
           <NotificationSync />
           <PendingPrayerSync />
@@ -107,8 +112,15 @@ function Root() {
   );
 }
 
-function Navigator({ isSignedIn, isOnboarded }: { isSignedIn: boolean; isOnboarded: boolean }) {
+interface NavigatorProps {
+  isSignedIn: boolean;
+  mustConsent: boolean;
+  isOnboarded: boolean;
+}
+
+function Navigator({ isSignedIn, mustConsent, isOnboarded }: NavigatorProps) {
   const { colors } = useTheme();
+  const start = !isSignedIn ? '(auth)' : mustConsent ? 'consent' : 'onboarding';
   return (
     <Stack
       screenOptions={{
@@ -124,11 +136,14 @@ function Navigator({ isSignedIn, isOnboarded }: { isSignedIn: boolean; isOnboard
       <Stack.Protected guard={!isSignedIn}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
-      <Stack.Protected guard={isSignedIn && !isOnboarded}>
+      <Stack.Protected guard={isSignedIn && mustConsent}>
+        <Stack.Screen name="consent" />
+      </Stack.Protected>
+      <Stack.Protected guard={isSignedIn && !mustConsent && !isOnboarded}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
       {/* Without redirectTo, going to "/" while the tabs are locked would do nothing. */}
-      <Stack.Protected guard={isSignedIn && isOnboarded} redirectTo={isSignedIn ? 'onboarding' : '(auth)'}>
+      <Stack.Protected guard={isSignedIn && !mustConsent && isOnboarded} redirectTo={start}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="pray" />
         <Stack.Screen name="history" />

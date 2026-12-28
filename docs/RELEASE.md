@@ -41,12 +41,11 @@ Developer Program, even for your own phone.
       Without it, email links cannot open the installed app.
 - [ ] Set up your own email sender (Authentication, Emails, SMTP). Supabase's built-in one is
       only meant for testing and sends very few emails an hour.
-- [ ] Finish and publish `docs/privacy.html` and `docs/delete-account.html`. Both stores ask for a
-      privacy policy, and Google Play also asks for the deletion page. Set the
-      date, delete the draft box, and make sure every promise is one you will keep. They are
-      drafts, not legal advice.
-- [ ] Then link the policy from the sign-up and Profile screens, and ask for consent to store
-      religious content, and that the person is 18 or over, at sign-up. The policy says both.
+- [x] Privacy policy and account deletion page: `docs/privacy.html` and `docs/delete-account.html`,
+      published by GitHub Pages from `docs`. When the policy changes, change its date and
+      `src/constants/policy.ts` together. Keep the promises they make.
+- [x] Sign-up asks for age (18 or over) and consent. Accounts without a recorded agreement are
+      asked once before they can continue.
 - [ ] Ask a Nigerian data protection adviser about registering with the NDPC, storing data in
       Ireland, and how firmly age must be checked. Nigerian law treats under-18s as children.
 - [ ] When someone asks by email to be deleted, check that they own the address, delete their

@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useForm } from 'react-hook-form';
+import { type Control, useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import type { z } from 'zod';
 
+import { ConsentFields } from '@/components/auth/consent-fields';
 import { GoogleButton } from '@/components/auth/google-button';
 import { Button } from '@/components/common/button';
 import { FormField } from '@/components/common/form-field';
@@ -12,7 +13,7 @@ import { FormScreen } from '@/components/common/form-screen';
 import { MessageScreen } from '@/components/common/message-screen';
 import { Notice } from '@/components/common/notice';
 import { spacing } from '@/constants/spacing';
-import { signupSchema } from '@/lib/validation';
+import { type ConsentForm, signupSchema } from '@/lib/validation';
 import { resendConfirmation, signUp } from '@/services/auth.service';
 import { friendlyError } from '@/utils/friendly-error';
 
@@ -20,7 +21,7 @@ export default function SignupScreen() {
   const router = useRouter();
   const { control, handleSubmit } = useForm({
     resolver: zodResolver(signupSchema),
-    defaultValues: { fullName: '', email: '', password: '' },
+    defaultValues: { fullName: '', email: '', password: '', isAdult: false, agrees: false },
   });
   const signup = useMutation({
     mutationFn: ({ fullName, email, password }: z.infer<typeof signupSchema>) => signUp(fullName, email, password),
@@ -62,6 +63,7 @@ export default function SignupScreen() {
           textContentType="newPassword"
           onSubmitEditing={() => void submit()}
         />
+        <ConsentFields control={control as unknown as Control<ConsentForm>} />
         {signup.error ? <Notice tone="error" message={friendlyError(signup.error)} /> : null}
         <Button label="Create account" onPress={submit} loading={signup.isPending} />
         <GoogleButton />

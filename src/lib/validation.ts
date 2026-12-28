@@ -9,7 +9,15 @@ export const loginSchema = z.object({ email, password: z.string().min(1, 'Enter 
 
 const fullName = z.string().trim().min(1, 'Tell us what to call you.').max(80, 'Use 80 characters or fewer.');
 
-export const signupSchema = z.object({
+const mustTick = (message: string) => z.boolean().refine((ticked) => ticked, message);
+
+export const consentSchema = z.object({
+  isAdult: mustTick('PRAYR is for people aged 18 and over. Please tick the first box if that is you.'),
+  agrees: mustTick('PRAYR needs your agreement to store your prayers. Please tick the second box to continue.'),
+});
+export type ConsentForm = z.infer<typeof consentSchema>;
+
+export const signupSchema = consentSchema.extend({
   fullName,
   email,
   password: newPassword,

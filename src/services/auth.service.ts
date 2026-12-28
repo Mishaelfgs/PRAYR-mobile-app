@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
+import { policyVersion } from '@/constants/policy';
 import { supabase } from '@/lib/supabase';
 import { deletePhotoFile } from '@/services/profile.service';
 
@@ -9,12 +10,15 @@ export async function signIn(email: string, password: string) {
   if (error) throw error;
 }
 
-/** Resolves to true when the person must confirm their email before signing in. */
+/**
+ * Only for someone who has agreed to the policy, which is recorded with the account.
+ * Resolves to true when the person must confirm their email before signing in.
+ */
 export async function signUp(fullName: string, email: string, password: string): Promise<boolean> {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: fullName }, emailRedirectTo: Linking.createURL('auth-callback') },
+    options: { data: { full_name: fullName, policy_version: policyVersion }, emailRedirectTo: Linking.createURL('auth-callback') },
   });
   if (error) throw error;
   return data.session === null;
